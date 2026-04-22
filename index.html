@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Clarity AI — Your emotional co-pilot for overthinking</title>
+    <meta name="description" content="Clarity AI turns racing thoughts into clear next steps." />
+    <meta name="theme-color" content="#6C3CE1" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- iOS PWA support -->
+    <link rel="apple-touch-icon" href="/icon-192x192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Clarity AI" />
+
+    <!-- Android Chrome -->
+    <meta name="mobile-web-app-capable" content="yes" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Service Worker Registration
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((reg) => {
+              console.log('[App] SW Registered:', reg.scope);
+              reg.update();
+            })
+            .catch((err) => console.error('[App] SW Registration Failed:', err));
+        });
+      }
+
+      // PWA Install Prompt Debugging
+      window.addEventListener('beforeinstallprompt', (e) => {
+        // Prevent Chrome 67 and earlier from automatically showing the prompt
+        // e.preventDefault();
+        console.log('[App] beforeinstallprompt event fired! Site is installable.');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        console.log('[App] PWA installed successfully');
+      });
+    </script>
+  </body>
+</html>

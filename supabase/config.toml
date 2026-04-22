@@ -1,0 +1,4 @@
+project_id = "awfvdsmojnxcuepjhbcl"
+
+[functions.clarity-engine]
+verify_jwt = false
